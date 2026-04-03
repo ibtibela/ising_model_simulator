@@ -1,0 +1,70 @@
+# ============================
+# MODELO
+# ============================
+
+# model: ising  → modelo de Ising (±1)
+# model: xy     → modelo XY (ángulos 0–2π)
+model: ising
+
+# ============================
+# OPCIONES DE UNIDADES
+# ============================
+
+# reduced → unidades adimensionales típicas del modelo (kB = 1, J = 1)
+# physical → el usuario introduce T en Kelvin y h en Tesla.
+#            El programa convierte todo internamente a unidades reducidas.
+units: reduced
+
+# Si units = physical:
+#   J_physical fija la escala de energía real (en Joules).
+#   J1 y J2 se interpretan como múltiplos de J_physical.
+J_physical: 2.0e-21
+
+
+# ============================
+# PARÁMETROS DEL MODELO
+# ============================
+state : uniform
+dimension: 1
+tamaño_red: 20
+
+# Campo externo:
+#   reduced → adimensional
+#   physical → Tesla (se convierte a h/J_physical)
+campo_magnetico: 0
+
+# Acoplos relativos (adimensionales).
+# En physical: J1_real = J1 * J_physical, igual para J2.
+J1: 1.0
+J2: 0.3
+
+# ============================
+# SEGUNDOS VECINOS
+# ============================
+
+usar_segundos_vecinos: no
+
+
+# ============================
+# TEMPERATURAS
+# ============================
+
+# reduced → T adimensional
+# physical → T en Kelvin (se convierte a kB*T/J_physical)
+t_inicial: 1.5
+t_final: 3.5
+num_temperaturas: 20
+
+
+# ============================
+# MONTE CARLO
+# ============================
+
+pasos_termalizacion: 1500
+pasos_montecarlo: 2500
+
+# ============================
+# ANIMACIÓN
+# ============================
+
+animar_termalizacion: no
